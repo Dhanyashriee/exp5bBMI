@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator</title>
+  <style>
+    body {
+      background-color: #f4f6f8;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .bmi-card {
+      background: white;
+      width: 350px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .bmi-header {
+      background-color: #9b2281;
+      color: white;
+      padding: 20px;
+      border-radius: 15px 15px 0 0;
+    }
+
+    .bmi-header h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .bmi-header p {
+      margin-top: 5px;
+      font-size: 14px;
+      color: #e6e6e6;
+    }
+
+    .bmi-body {
+      padding: 25px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    input {
+      width: 70%;
+      padding: 8px;
+      margin: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    button {
+      margin-top: 15px;
+      background-color: #9b2281;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background-color: #7e1c6a;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #9b2281;
+    }
+
+    .message {
+      margin-top: 5px;
+      color: #000;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bmi-card">
+    <div class="bmi-header">
+      <h2>Body Mass Index (BMI)</h2>
+      <p>A measure of body fat in adults</p>
+    </div>
+
+    <div class="bmi-body">
+      <label for="weight">Weight</label>
+      <input type="number" id="weight" placeholder="kg"> kg
+
+      <label for="height">Height</label>
+      <input type="number" id="height" placeholder="cm"> cm
+
+      <br>
+      <button onclick="calculateBMI()">Calculate BMI</button>
+
+      <div class="result" id="bmiResult">--</div>
+      <div class="message" id="bmiMessage">Enter values above</div>
+    </div>
+  </div>
+
+  <script>
+    function calculateBMI() {
+      const weight = parseFloat(document.getElementById('weight').value);
+      const heightCm = parseFloat(document.getElementById('height').value);
+      const bmiResult = document.getElementById('bmiResult');
+      const bmiMessage = document.getElementById('bmiMessage');
+
+      if (isNaN(weight) || isNaN(heightCm) || weight <= 0 || heightCm <= 0) {
+        bmiResult.textContent = "--";
+        bmiMessage.textContent = "Please enter valid weight and height.";
+        bmiMessage.style.color = "red";
+        return;
+      }
+
+      const heightM = heightCm / 100;
+      const bmi = (weight / (heightM * heightM)).toFixed(1);
+      bmiResult.textContent = `BMI: ${bmi}`;
+
+      let message = "";
+      if (bmi < 18.5) {
+        message = "Underweight";
+        bmiMessage.style.color = "#1e90ff";
+      } else if (bmi >= 18.5 && bmi < 24.9) {
+        message = "Normal weight";
+        bmiMessage.style.color = "green";
+      } else if (bmi >= 25 && bmi < 29.9) {
+        message = "Overweight";
+        bmiMessage.style.color = "#ff8c00";
+      } else {
+        message = "Obese";
+        bmiMessage.style.color = "red";
+      }
+
+      bmiMessage.textContent = message;
+    }
+  </script>
+
+</body>
+</html>
